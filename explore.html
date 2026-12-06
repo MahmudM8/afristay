@@ -7,6 +7,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
+    /* ==========================================================
+       >>>>>  BACKGROUND IMAGE CONTROLS — EDIT THESE NUMBERS  <<<<<
+       ----------------------------------------------------------
+       brightness : 0 = black, 1 = normal, 2 = very bright
+       opacity    : 0 = invisible, 1 = fully solid
+       The image is the big watermark behind the search section.
+       ========================================================== */
+    :root {
+      --bg-image-brightness: 0.3;     /* <-- brightness (try 0.3 to 1.5) */
+      --bg-image-saturate: 2.5;       /* <-- colour strength */
+      --bg-image-opacity: 0.55;       /* <-- desktop opacity */
+      --bg-image-opacity-tablet: 0.35;
+      --bg-image-opacity-mobile: 0.25;
+      --bg-image-opacity-small: 0.15;
+      --bg-image-opacity-tiny: 0.10;
+    }
+    /* ========================================================== */
+
     /* ============================================
        TOKENS — softer, calmer
        ============================================ */
@@ -99,11 +117,16 @@
        NAVBAR — lighter
        ============================================ */
     .navbar {
-      position: sticky; top: 0; z-index: 1000;
-      background: rgba(250, 249, 246, 0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(232, 229, 223, 0.4);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 18px 0;
+      transition: all 0.4s var(--ease);
+      background: transparent;
+    }
+    .navbar.scrolled {
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(30, 77, 58, 0.06);
       padding: 12px 0;
     }
     .navbar .container { display: flex; align-items: center; justify-content: space-between; }
@@ -149,12 +172,24 @@
     .mobile-toggle { display: none; flex-direction: column; gap: 4px; cursor: pointer; padding: 4px; background: none; border: none; }
     .mobile-toggle span { width: 22px; height: 1.5px; background: var(--forest); border-radius: 2px; transition: all 0.3s var(--ease); }
 
+    /* Nav sits on the dark green hero until you scroll — light text/logo there */
+    .navbar:not(.scrolled) .logo-text { color: var(--cream); }
+    .navbar:not(.scrolled) .logo-text span { color: var(--gold); }
+    .navbar:not(.scrolled) .logo-icon { background: var(--cream); border-radius: 8px; padding: 3px; height: 30px; width: 30px; opacity: 1; }
+    .navbar:not(.scrolled) .mobile-toggle span { background: var(--cream); }
+    @media (min-width: 769px) {
+      .navbar:not(.scrolled) .nav-links a,
+      .navbar:not(.scrolled) .btn-login { color: rgba(250, 249, 246, 0.75); }
+      .navbar:not(.scrolled) .nav-links a:hover,
+      .navbar:not(.scrolled) .btn-login:hover { color: var(--gold); }
+    }
+
     /* ============================================
        HERO SEARCH — with logo watermark
        ============================================ */
     .hero-search {
       background: var(--forest);
-      padding: 48px 0 56px;
+      padding: 108px 0 56px;
       position: relative;
       overflow: hidden;
     }
@@ -170,8 +205,8 @@
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center;
-      opacity: 0.55;
-      filter: grayscale(1) brightness(0.3) sepia(1) hue-rotate(70deg) saturate(2.5);
+      opacity: var(--bg-image-opacity);
+      filter: grayscale(1) brightness(var(--bg-image-brightness)) sepia(1) hue-rotate(70deg) saturate(var(--bg-image-saturate));
       -webkit-mask-image: radial-gradient(circle at center, #000 35%, transparent 70%);
       mask-image: radial-gradient(circle at center, #000 35%, transparent 70%);
       pointer-events: none;
@@ -529,13 +564,23 @@
       color: rgba(255,255,255,0.2);
     }
 
+
+    /* Footer logo — same image as the header, shown on a light badge so it is visible on the dark footer */
+    .footer-brand .logo-icon {
+      display: block; flex-shrink: 0;
+      height: 40px; width: 40px; padding: 5px;
+      object-fit: contain;
+      background: var(--cream); border-radius: 10px;
+      filter: none; opacity: 1;
+    }
+
     /* ============================================
        RESPONSIVE
        ============================================ */
     @media (max-width: 1024px) {
       .search-row { grid-template-columns: 1fr 1fr; }
       .search-row .btn-search { grid-column: 1 / -1; }
-      .hero-watermark { width: 600px; opacity: 0.35; }
+      .hero-watermark { width: 600px; opacity: var(--bg-image-opacity-tablet); }
     }
 
     @media (max-width: 768px) {
@@ -564,8 +609,8 @@
         top: 100%; left: 0; right: 0;
       }
       .mobile-toggle { display: flex; }
-      .hero-search { padding: 32px 0 40px; }
-      .hero-watermark { width: 450px; opacity: 0.25; transform: translate(-50%, -50%) scale(0.8); }
+      .hero-search { padding: 92px 0 40px; }
+      .hero-watermark { width: 450px; opacity: var(--bg-image-opacity-mobile); transform: translate(-50%, -50%) scale(0.8); }
       .search-panel { padding: 16px; }
       .search-row { grid-template-columns: 1fr; gap: 8px; }
       .search-row .btn-search { width: 100%; justify-content: center; }
@@ -581,14 +626,14 @@
       .card-grid { grid-template-columns: 1fr; }
       .card-scroll .property-card { flex: 0 0 100%; }
       .hero-search h1 { font-size: 1.4rem; }
-      .hero-watermark { width: 300px; opacity: 0.15; transform: translate(-50%, -50%) scale(0.7);
+      .hero-watermark { width: 300px; opacity: var(--bg-image-opacity-small); transform: translate(-50%, -50%) scale(0.7);
         -webkit-mask-image: radial-gradient(circle at center, #000 25%, transparent 75%);
         mask-image: radial-gradient(circle at center, #000 25%, transparent 75%); }
       .results-header { flex-direction: column; align-items: flex-start; }
     }
 
     @media (max-width: 400px) {
-      .hero-watermark { width: 220px; opacity: 0.10; transform: translate(-50%, -50%) scale(0.6); }
+      .hero-watermark { width: 220px; opacity: var(--bg-image-opacity-tiny); transform: translate(-50%, -50%) scale(0.6); }
     }
   </style>
 </head>
@@ -645,9 +690,6 @@
             <label>Max price / night</label>
             <select id="priceSelect">
               <option value="">Any price</option>
-              <option value="20000">Under ₦20,000</option>
-              <option value="50000">Under ₦50,000</option>
-              <option value="100000">Under ₦100,000</option>
             </select>
           </div>
           <button class="btn-search" onclick="runSearch()">Search stays</button>
@@ -758,6 +800,12 @@
     const navLinks = document.getElementById('navLinks');
     const navActions = document.getElementById('navActions');
 
+    // Navbar blends into the hero at the top, turns frosted on scroll (same as index)
+    const navbarEl = document.getElementById('navbar');
+    const onNavScroll = () => navbarEl.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onNavScroll);
+    onNavScroll();
+
     mobileToggle.addEventListener('click', () => {
       navLinks.classList.toggle('open');
       navActions.classList.toggle('open');
@@ -787,7 +835,7 @@
       const sb = getSupabase();
       if (!sb) {
         document.querySelectorAll('.loading').forEach(el => {
-          el.innerHTML = '<div class="empty-state">⚠️ Database connection error. Please refresh.</div>';
+          el.innerHTML = '<div class="empty-state">Database connection error. Please refresh.</div>';
         });
         return;
       }
@@ -796,6 +844,7 @@
         await loadCityOptions();
         await loadAllData();
         isDataLoaded = true;
+        buildPriceOptions();
         renderRecommended();
         renderOffers();
         renderBudget();
@@ -804,9 +853,33 @@
       } catch (error) {
         console.error('Init error:', error);
         document.querySelectorAll('.loading').forEach(el => {
-          el.innerHTML = '<div class="empty-state">⚠️ Failed to load properties. Please refresh.</div>';
+          el.innerHTML = '<div class="empty-state">Failed to load properties. Please refresh.</div>';
         });
       }
+    }
+
+    // ============================================
+    // PRICE OPTIONS — built from the listings that actually exist
+    // ============================================
+    function buildPriceOptions() {
+      const select = document.getElementById("priceSelect");
+      if (!select) return;
+      const prices = allHotels.map(buildCardData).filter(Boolean)
+        .map(c => Number(c.displayPrice)).filter(p => p > 0)
+        .sort((a, b) => a - b);
+      if (!prices.length) return;
+
+      // Round UP to a clean number, always strictly above the listing price
+      const roundUp = p => {
+        const step = p < 20000 ? 1000 : p < 100000 ? 5000 : p < 500000 ? 10000 : 50000;
+        return (Math.floor(p / step) + 1) * step;
+      };
+      // Pick thresholds at 25%, 50%, 75% and 100% of the listings
+      const picks = [0.25, 0.5, 0.75, 1].map(q => prices[Math.min(prices.length - 1, Math.ceil(q * prices.length) - 1)]);
+      const limits = [...new Set(picks.map(roundUp))];
+
+      select.innerHTML = '<option value="">Any price</option>' +
+        limits.map(v => `<option value="${v}">Under ₦${v.toLocaleString()}</option>`).join("");
     }
 
     // ============================================
