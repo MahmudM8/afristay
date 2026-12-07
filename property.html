@@ -3,7 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Property Details — Afristay</title>
+
+  <!-- ===== SEO: defaults (replaced with the real property's details as soon as it loads) =====
+       NOTE: canonical, og:url and structured data are created by the script below,
+       because every property shares this one file and needs its own unique URL. -->
+  <title>Hotel &amp; Short-Let Apartment Details in Nigeria | AfriStay</title>
+  <meta name="description" content="View photos, amenities, rooms and prices for hotels and short-let apartments in Nigeria on AfriStay, and contact the property directly." />
+  <meta name="keywords" content="hotel in Nigeria, short-let apartment in Nigeria, furnished apartment Nigeria, book hotel Nigeria, AfriStay" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="AfriStay" />
+  <meta name="theme-color" content="#1e4d3a" />
+
+  <link rel="icon" type="image/png" href="/ChatGPT%20Image%20Jul%2029,%202026,%2001_06_15%20PM.png" />
+  <link rel="apple-touch-icon" href="/ChatGPT%20Image%20Jul%2029,%202026,%2001_06_15%20PM.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AfriStay" />
+  <meta property="og:locale" content="en_NG" />
+  <meta property="og:title" content="Hotel &amp; Short-Let Apartment Details in Nigeria | AfriStay" />
+  <meta property="og:description" content="View photos, amenities, rooms and prices on AfriStay, and contact the property directly." />
+  <meta property="og:image" content="https://www.afristay.com.ng/ChatGPT%20Image%20Jul%2029,%202026,%2001_06_15%20PM.png" />
+  <meta property="og:image:alt" content="AfriStay property" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hotel &amp; Short-Let Apartment Details in Nigeria | AfriStay" />
+  <meta name="twitter:description" content="View photos, amenities, rooms and prices on AfriStay." />
+  <meta name="twitter:image" content="https://www.afristay.com.ng/ChatGPT%20Image%20Jul%2029,%202026,%2001_06_15%20PM.png" />
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
@@ -99,6 +125,17 @@
     }
     .back-link:hover { color: var(--forest); }
     main { padding: 32px 0 80px; }
+
+    /* SEO: breadcrumb trail (internal links) */
+    .breadcrumb {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 300; color: var(--slate);
+      margin-bottom: 16px;
+    }
+    .breadcrumb a { color: var(--slate); text-decoration: none; transition: color 0.3s; }
+    .breadcrumb a:hover { color: var(--forest); }
+    .breadcrumb .current { color: var(--forest); font-weight: 400; }
+
     .loading, .error-state {
       text-align: center;
       padding: 80px 20px;
@@ -385,10 +422,10 @@
 </head>
 <body>
 
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main navigation">
     <div class="container">
-      <a href="explore.html" class="logo">
-        <img src="ChatGPT Image Jul 29, 2026, 01_06_15 PM.png" alt="Afristay" class="logo-icon" onerror="this.style.display='none';">
+      <a href="index.html" class="logo" aria-label="AfriStay home">
+        <img src="ChatGPT Image Jul 29, 2026, 01_06_15 PM.png" alt="AfriStay logo" class="logo-icon" onerror="this.style.display='none';">
         <span class="logo-text">AFRI<span>STAY</span></span>
       </a>
       <a href="explore.html" class="back-link">Back to search</a>
@@ -403,13 +440,14 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-brand">
-        <img src="ChatGPT Image Jul 29, 2026, 01_06_15 PM.png" alt="Afristay" class="logo-icon" onerror="this.style.display='none';">
+        <img src="ChatGPT Image Jul 29, 2026, 01_06_15 PM.png" alt="AfriStay logo" class="logo-icon" onerror="this.style.display='none';">
         <div>
           <span class="logo-text">AFRI<span>STAY</span></span>
           <p>Discover Africa's finest stays</p>
         </div>
       </div>
       <div class="footer-links">
+        <a href="index.html">Home</a>
         <a href="explore.html">Explore</a>
       </div>
       <div class="footer-bottom">
@@ -431,12 +469,169 @@
     let hotelInfo = null;
     let selectedRoom = null;
 
+    const SITE = 'https://www.afristay.com.ng';
+
     function getSupabase() {
       if (typeof supabaseClient !== 'undefined') {
         return supabaseClient;
       }
       console.error('Supabase client not found!');
       return null;
+    }
+
+    // ============================================
+    // SEO HELPERS
+    // ============================================
+    function setMeta(selector, value) {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', value);
+    }
+
+    function setCanonical(url) {
+      let link = document.querySelector('link[rel="canonical"]');
+      if (!link) {
+        link = document.createElement('link');
+        link.setAttribute('rel', 'canonical');
+        document.head.appendChild(link);
+      }
+      link.setAttribute('href', url);
+      setOgUrl(url);
+    }
+
+    function setOgUrl(url) {
+      let og = document.querySelector('meta[property="og:url"]');
+      if (!og) {
+        og = document.createElement('meta');
+        og.setAttribute('property', 'og:url');
+        document.head.appendChild(og);
+      }
+      og.setAttribute('content', url);
+    }
+
+    function addJsonLd(id, obj) {
+      let s = document.getElementById(id);
+      if (!s) {
+        s = document.createElement('script');
+        s.type = 'application/ld+json';
+        s.id = id;
+        document.head.appendChild(s);
+      }
+      s.textContent = JSON.stringify(obj).replace(/</g, '\\u003c');
+    }
+
+    function truncate(str, n) {
+      str = (str || '').replace(/\s+/g, ' ').trim();
+      return str.length > n ? str.slice(0, n - 1).trim() + '…' : str;
+    }
+
+    function typeLabel(t) {
+      if (t === 'hotel') return 'Hotel';
+      if (t === 'apartment') return 'Short-Let Apartment';
+      return capitalize(t || 'Stay');
+    }
+
+    // Pages that should NOT appear in Google (missing / unavailable properties)
+    function markNotIndexable(title) {
+      document.title = title;
+      setMeta('meta[name="robots"]', 'noindex, follow');
+      setMeta('meta[name="googlebot"]', 'noindex, follow');
+    }
+
+    // Builds unique title, description, canonical, social tags and structured data per property
+    function applyPropertySeo(hotel, rooms, allPhotos) {
+      const city = hotel.city || 'Nigeria';
+      const where = hotel.city ? hotel.city + ', Nigeria' : 'Nigeria';
+      const label = typeLabel(hotel.property_type);
+      const url = SITE + '/property.html?hotel=' + encodeURIComponent(hotel.id);
+
+      const prices = rooms.map(r => Number(r.special_offer_price || r.rate_per_night)).filter(p => p > 0);
+      const low = prices.length ? Math.min.apply(null, prices) : null;
+      const high = prices.length ? Math.max.apply(null, prices) : null;
+      const fromText = low ? ' From ₦' + low.toLocaleString() + ' per night.' : '';
+
+      // Title: "Rawazi Apartment – Short-Let Apartment in Yola, Nigeria | AfriStay"
+      const title = hotel.name + ' – ' + label + ' in ' + where + ' | AfriStay';
+
+      // Description (aim for under ~158 characters)
+      let desc;
+      if (hotel.short_description) {
+        desc = truncate(hotel.name + ' in ' + city + ': ' + hotel.short_description, 125) + fromText + ' Book on AfriStay.';
+      } else {
+        desc = 'Book ' + hotel.name + ', a ' + label.toLowerCase() + ' in ' + where + '.' + fromText + ' View photos, rooms and amenities, and contact the property directly.';
+      }
+
+      const image = hotel.cover_image_url || allPhotos[0] || (SITE + '/ChatGPT%20Image%20Jul%2029,%202026,%2001_06_15%20PM.png');
+      const keywords = [
+        hotel.name, hotel.name + ' ' + city, label.toLowerCase() + ' in ' + city,
+        'hotels in ' + city, 'apartments in ' + city, 'short-let apartments in ' + city,
+        'affordable accommodation in ' + city, 'where to stay in ' + city
+      ].join(', ');
+
+      document.title = title;
+      setMeta('meta[name="description"]', desc);
+      setMeta('meta[name="keywords"]', keywords);
+      setMeta('meta[property="og:title"]', title);
+      setMeta('meta[property="og:description"]', desc);
+      setMeta('meta[property="og:image"]', image);
+      setMeta('meta[property="og:image:alt"]', hotel.name + ' – ' + label + ' in ' + where);
+      setMeta('meta[name="twitter:title"]', title);
+      setMeta('meta[name="twitter:description"]', desc);
+      setMeta('meta[name="twitter:image"]', image);
+      setCanonical(url);
+
+      // Structured data: the property itself
+      const lodging = {
+        "@context": "https://schema.org",
+        "@type": hotel.property_type === 'hotel' ? 'Hotel' : 'LodgingBusiness',
+        "@id": url + '#lodging',
+        "name": hotel.name,
+        "url": url,
+        "description": hotel.short_description || desc,
+        "image": allPhotos.slice(0, 10),
+        "telephone": hotel.phone || undefined,
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": hotel.address || undefined,
+          "addressLocality": hotel.city || undefined,
+          "addressCountry": "NG"
+        },
+        "geo": (hotel.latitude && hotel.longitude) ? {
+          "@type": "GeoCoordinates",
+          "latitude": Number(hotel.latitude),
+          "longitude": Number(hotel.longitude)
+        } : undefined,
+        "priceRange": low ? (low === high ? '₦' + low.toLocaleString() : '₦' + low.toLocaleString() + ' - ₦' + high.toLocaleString()) : undefined,
+        "amenityFeature": (hotel.amenities || []).length ? hotel.amenities.map(a => ({
+          "@type": "LocationFeatureSpecification", "name": a, "value": true
+        })) : undefined,
+        "makesOffer": rooms.slice(0, 20).map(r => ({
+          "@type": "Offer",
+          "name": r.room_number,
+          "price": Number(r.special_offer_price || r.rate_per_night),
+          "priceCurrency": "NGN",
+          "url": url,
+          "itemOffered": {
+            "@type": "HotelRoom",
+            "name": r.room_number,
+            "description": r.description || undefined,
+            "occupancy": r.max_guests ? { "@type": "QuantitativeValue", "maxValue": Number(r.max_guests) } : undefined
+          }
+        }))
+      };
+      addJsonLd('ld-lodging', lodging);
+
+      // Structured data: breadcrumb trail
+      const crumbs = [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE + '/' },
+        { "@type": "ListItem", "position": 2, "name": "Find a Stay", "item": SITE + '/explore.html' }
+      ];
+      if (hotel.city) {
+        crumbs.push({ "@type": "ListItem", "position": 3, "name": 'Hotels & apartments in ' + hotel.city, "item": SITE + '/explore.html?city=' + encodeURIComponent(hotel.city) });
+        crumbs.push({ "@type": "ListItem", "position": 4, "name": hotel.name, "item": url });
+      } else {
+        crumbs.push({ "@type": "ListItem", "position": 3, "name": hotel.name, "item": url });
+      }
+      addJsonLd('ld-breadcrumb', { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs });
     }
 
     async function init() {
@@ -450,6 +645,7 @@
       hotelId = params.get("hotel");
 
       if (!hotelId) {
+        markNotIndexable('Property not found | AfriStay');
         document.getElementById("mainContent").innerHTML = '<div class="error-state">No property specified.</div>';
         return;
       }
@@ -463,6 +659,7 @@
           .single();
 
         if (error || !hotel) {
+          markNotIndexable('Property not available | AfriStay');
           document.getElementById("mainContent").innerHTML = '<div class="error-state">This property isn\'t available.</div>';
           return;
         }
@@ -491,6 +688,11 @@
 
       const allPhotos = [].concat(hotel.gallery_urls || [], rooms.flatMap(r => r.gallery_urls || [])).filter(Boolean);
 
+      // SEO: unique title, description, canonical, social tags and structured data
+      applyPropertySeo(hotel, rooms, allPhotos);
+
+      const photoAlt = hotel.name + (hotel.city ? ' – ' + hotel.city + ', Nigeria' : '');
+
       let galleryHtml = '';
       if (allPhotos.length) {
         const counterHtml = allPhotos.length > 1 ? '<span class="gallery-counter">' + allPhotos.length + ' photos</span>' : '';
@@ -499,14 +701,14 @@
           '<div class="gallery-wrapper">' +
             '<div class="gallery-scroll" id="galleryScroll">' +
               allPhotos.map((url, index) =>
-                '<div class="slide" data-index="' + index + '"><img src="' + url + '" alt="' + hotel.name + ' - photo ' + (index + 1) + '" loading="lazy" /></div>'
+                '<div class="slide" data-index="' + index + '"><img src="' + url + '" alt="' + photoAlt + ' – photo ' + (index + 1) + '"' + (index === 0 ? '' : ' loading="lazy"') + ' /></div>'
               ).join('') +
               counterHtml +
             '</div>' +
             (allPhotos.length > 1 ? (
               '<div class="gallery-thumbs" id="galleryThumbs">' +
                 allPhotos.map((url, index) =>
-                  '<div class="thumb ' + (index === 0 ? 'active' : '') + '" data-index="' + index + '" onclick="scrollToSlide(' + index + ')"><img src="' + url + '" alt="Thumbnail ' + (index + 1) + '" loading="lazy" /></div>'
+                  '<div class="thumb ' + (index === 0 ? 'active' : '') + '" data-index="' + index + '" onclick="scrollToSlide(' + index + ')"><img src="' + url + '" alt="' + photoAlt + ' – thumbnail ' + (index + 1) + '" loading="lazy" /></div>'
                 ).join('') +
               '</div>'
             ) : '') +
@@ -516,12 +718,22 @@
       }
 
       const amenitiesHtml = (hotel.amenities || []).length
-        ? '<div class="section-title">Amenities</div><div class="amenities-grid">' + hotel.amenities.map(a => '<span class="amenity-chip">' + a + '</span>').join("") + '</div>'
+        ? '<h2 class="section-title">Amenities</h2><div class="amenities-grid">' + hotel.amenities.map(a => '<span class="amenity-chip">' + a + '</span>').join("") + '</div>'
         : "";
 
       const roomsHtml = rooms.length ? rooms.map(r => renderRoomCard(r)).join("") : '<div class="loading">No rooms/units listed yet.</div>';
 
+      // SEO: breadcrumb with internal links back to Home, Explore and the city listing
+      const breadcrumbHtml =
+        '<nav class="breadcrumb" aria-label="Breadcrumb">' +
+          '<a href="index.html">Home</a><span>›</span>' +
+          '<a href="explore.html">Find a stay</a><span>›</span>' +
+          (hotel.city ? '<a href="explore.html?city=' + encodeURIComponent(hotel.city) + '">Hotels &amp; apartments in ' + hotel.city + '</a><span>›</span>' : '') +
+          '<span class="current">' + hotel.name + '</span>' +
+        '</nav>';
+
       document.getElementById("mainContent").innerHTML =
+        breadcrumbHtml +
         galleryHtml +
         '<div class="prop-header">' +
           '<div>' +
@@ -532,7 +744,7 @@
         '</div>' +
         (hotel.short_description ? '<p class="prop-description">' + hotel.short_description + '</p>' : "") +
         amenitiesHtml +
-        '<div class="section-title">Rooms &amp; Units</div>' +
+        '<h2 class="section-title">Rooms &amp; Units</h2>' +
         '<div id="roomsList">' + roomsHtml + '</div>';
 
       if (allPhotos.length > 1) {
@@ -582,6 +794,7 @@
       const image = (room.gallery_urls || [])[0] || room.cover_image_url || "";
       const hasOffer = !!room.special_offer_price;
       const displayPrice = hasOffer ? room.special_offer_price : room.rate_per_night;
+      const roomAlt = room.room_number + (hotelInfo ? ' at ' + hotelInfo.name + (hotelInfo.city ? ', ' + hotelInfo.city : '') : '');
 
       const metaParts = [];
       if (room.max_guests) metaParts.push(room.max_guests + ' guests');
@@ -589,14 +802,14 @@
       if (room.bathrooms) metaParts.push(room.bathrooms + ' bath' + (room.bathrooms > 1 ? 's' : ''));
 
       const imgHtml = image
-        ? '<img class="room-img" src="' + image + '" alt="' + room.room_number + '" onerror="console.error(\'Room image failed to load:\', this.src); this.outerHTML=\'<div class=&quot;room-img&quot; style=&quot;display:flex;align-items:center;justify-content:center;color:#D9534F;font-size:10px;text-align:center;padding:6px;&quot;>Image failed to load</div>\';">'
+        ? '<img class="room-img" src="' + image + '" alt="' + roomAlt + '" loading="lazy" onerror="console.error(\'Room image failed to load:\', this.src); this.outerHTML=\'<div class=&quot;room-img&quot; style=&quot;display:flex;align-items:center;justify-content:center;color:#D9534F;font-size:10px;text-align:center;padding:6px;&quot;>Image failed to load</div>\';">'
         : '<div class="room-img" style="display:flex;align-items:center;justify-content:center;color:#bbb;font-size:11px;">No photo</div>';
 
       return '' +
         '<div class="room-card">' +
           imgHtml +
           '<div>' +
-            '<div class="room-name">' + room.room_number + '</div>' +
+            '<h3 class="room-name">' + room.room_number + '</h3>' +
             '<div class="room-meta">' + capitalize(room.room_type.replace("_", " ")) + (metaParts.length ? " • " + metaParts.join(" • ") : "") + '</div>' +
             (room.description ? '<div class="room-meta">' + room.description + '</div>' : "") +
             ((room.amenities || []).length ? '<div class="room-amenities">' + room.amenities.join(", ") + '</div>' : "") +
