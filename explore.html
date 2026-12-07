@@ -3,7 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Afristay — Find Hotels &amp; Apartments Across Africa</title>
+
+  <!-- ===== SEO: core ===== -->
+  <title>Find &amp; Book Hotels and Short-Let Apartments Across Nigeria | AfriStay</title>
+  <meta name="description" content="Search and compare hotels, short-let apartments and furnished stays across Nigeria. Filter by city, type and price per night, see photos, and contact properties directly on WhatsApp." />
+  <meta name="keywords" content="hotels in Nigeria, best hotels in Nigeria, affordable hotels near me, short-let apartments in Nigeria, cheap apartments for rent in Nigeria, hotels in Abuja, hotels in Lagos, hotels in Port Harcourt, hotels in Kano, hotels in Ibadan, hotels in Enugu, hotels in Kaduna, hotels in Yola, hotels in every Nigerian state, furnished apartments in Nigeria, where to find a hotel in Nigeria, best places to stay in Nigeria, affordable accommodation in Nigeria, weekend getaways in Nigeria, AfriStay" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="AfriStay" />
+  <meta name="theme-color" content="#1e4d3a" />
+  <link rel="canonical" id="canonicalLink" href="https://www.afristay.com.ng/explore.html" />
+
+  <!-- Brand icons (same file used on the homepage) -->
+  <link rel="icon" type="image/png" href="/ChatGPT%20Image%20Jul%2029,%202026,%2001_06_15%20PM.png" />
+  <link rel="apple-touch-icon" href="/ChatGPT%20Image%20Jul%2029,%202026,%2001_06_15%20PM.png" />
+
+  <!-- ===== SEO: social sharing (WhatsApp, Facebook, LinkedIn) ===== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AfriStay" />
+  <meta property="og:locale" content="en_NG" />
+  <meta property="og:title" content="Find &amp; Book Hotels and Short-Let Apartments Across Nigeria | AfriStay" />
+  <meta property="og:description" content="Search hotels, short-let apartments and furnished stays across Nigeria by city, type and price. See photos and contact properties directly." />
+  <meta property="og:url" content="https://www.afristay.com.ng/explore.html" />
+  <meta property="og:image" content="https://www.afristay.com.ng/ChatGPT%20Image%20Jul%2029,%202026,%2001_06_15%20PM.png" />
+  <meta property="og:image:alt" content="AfriStay – hotels and short-let apartments in Nigeria" />
+  <meta property="og:image:type" content="image/png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Find &amp; Book Hotels and Short-Let Apartments Across Nigeria | AfriStay" />
+  <meta name="twitter:description" content="Search hotels, short-let apartments and furnished stays across Nigeria by city, type and price." />
+  <meta name="twitter:image" content="https://www.afristay.com.ng/ChatGPT%20Image%20Jul%2029,%202026,%2001_06_15%20PM.png" />
+
+  <!-- ===== SEO: structured data ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Hotels & Short-Let Apartments in Nigeria",
+    "url": "https://www.afristay.com.ng/explore.html",
+    "description": "Search and compare hotels, short-let apartments and furnished stays across Nigeria by city, type and price.",
+    "inLanguage": "en-NG",
+    "isPartOf": { "@type": "WebSite", "name": "AfriStay", "url": "https://www.afristay.com.ng/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.afristay.com.ng/" },
+      { "@type": "ListItem", "position": 2, "name": "Find a Stay", "item": "https://www.afristay.com.ng/explore.html" }
+    ]
+  }
+  </script>
+
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -16,10 +68,10 @@
        ========================================================== */
     :root {
       --bg-image-brightness: 0.3;     /* <-- brightness (try 0.3 to 1.5) */
-      --bg-image-saturate: 4.5;       /* <-- colour strength */
+      --bg-image-saturate: 2.5;       /* <-- colour strength */
       --bg-image-opacity: 0.55;       /* <-- desktop opacity */
       --bg-image-opacity-tablet: 0.35;
-      --bg-image-opacity-mobile: 0.90;
+      --bg-image-opacity-mobile: 0.25;
       --bg-image-opacity-small: 0.15;
       --bg-image-opacity-tiny: 0.10;
     }
@@ -355,6 +407,9 @@
     }
 
     .property-card {
+      display: block;              /* SEO: cards are now real <a> links */
+      text-decoration: none;       /* SEO: so Google can follow them */
+      color: inherit;
       background: var(--white);
       border-radius: 12px;
       overflow: hidden;
@@ -479,6 +534,49 @@
       transition: color 0.3s;
     }
     .btn-back:hover { color: var(--forest); }
+
+    /* ============================================
+       SEO INTRO + CITY LINKS (new, uses existing tokens)
+       ============================================ */
+    .seo-intro {
+      padding: 48px 0;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+    }
+    .seo-intro h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.6rem;
+      color: var(--forest);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+    .seo-intro h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+      color: var(--forest);
+      margin: 22px 0 10px;
+    }
+    .seo-intro p {
+      color: var(--slate);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.85;
+      max-width: 760px;
+    }
+    .city-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .city-links a {
+      background: var(--sage);
+      border: 1px solid var(--line);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      color: var(--forest);
+      text-decoration: none;
+      transition: border-color 0.3s;
+    }
+    .city-links a:hover { border-color: var(--gold); }
 
     /* ============================================
        CTA DIVIDER — softer
@@ -640,14 +738,15 @@
 <body>
 
   <!-- ===== NAVBAR ===== -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
     <div class="container">
-      <a href="index.html" class="logo">
-        <img src="ChatGPT Image Jul 29, 2026, 01_06_15 PM.png" alt="Afristay" class="logo-icon" onerror="this.style.display='none';">
+      <a href="index.html" class="logo" aria-label="AfriStay home">
+        <img src="ChatGPT Image Jul 29, 2026, 01_06_15 PM.png" alt="AfriStay logo" class="logo-icon" onerror="this.style.display='none';">
         <span class="logo-text">AFRI<span>STAY</span></span>
       </a>
 
       <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
         <li><a href="#discover">Discover</a></li>
         <li><a href="#offers">Offers</a></li>
       </ul>
@@ -662,24 +761,24 @@
   </nav>
 
   <!-- ===== HERO SEARCH ===== -->
-  <section class="hero-search" id="discover">
+  <header class="hero-search" id="discover">
     <div class="hero-watermark" aria-hidden="true"></div>
 
     <div class="container">
       <span class="eyebrow">Discover Africa</span>
-      <h1>Find hotels and apartments across Nigeria</h1>
+      <h1 id="pageH1">Find hotels and short-let apartments across Nigeria</h1>
       <p class="sub">Handpicked stays for every kind of traveller</p>
 
-      <div class="search-panel">
+      <div class="search-panel" role="search">
         <div class="search-row">
           <div class="field">
-            <label>City</label>
+            <label for="citySelect">City</label>
             <select id="citySelect">
               <option value="">All cities</option>
             </select>
           </div>
           <div class="field">
-            <label>Type</label>
+            <label for="typeSelect">Type</label>
             <select id="typeSelect">
               <option value="">Hotels &amp; Apartments</option>
               <option value="hotel">Hotels</option>
@@ -687,7 +786,7 @@
             </select>
           </div>
           <div class="field">
-            <label>Max price / night</label>
+            <label for="priceSelect">Max price / night</label>
             <select id="priceSelect">
               <option value="">Any price</option>
             </select>
@@ -696,58 +795,62 @@
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
   <!-- ===== MAIN CONTENT ===== -->
   <main class="container">
+
+    <noscript>
+      <div class="empty-state">Please enable JavaScript to browse hotels and short-let apartments on AfriStay. <a href="index.html">Back to the homepage</a>.</div>
+    </noscript>
 
     <!-- HOMEPAGE CURATED VIEW -->
     <div id="homeView">
 
       <!-- Near You -->
-      <div class="section" id="nearYouSection" style="display:none;">
+      <section class="section" id="nearYouSection" style="display:none;">
         <div class="section-header">
-          <h2>Near you</h2>
+          <h2>Hotels &amp; apartments near you</h2>
           <span class="sub">Properties close by</span>
         </div>
         <div class="card-scroll" id="nearYouCards"><div class="loading">Loading...</div></div>
-      </div>
+      </section>
 
       <!-- Recommended -->
-      <div class="section">
+      <section class="section">
         <div class="section-header">
-          <h2>Recommended stays</h2>
+          <h2>Recommended stays in Nigeria</h2>
           <span class="sub">Handpicked for you</span>
         </div>
         <div class="card-scroll" id="recommendedCards"><div class="loading">Loading...</div></div>
-      </div>
+      </section>
 
       <!-- Special Offers -->
-      <div class="section" id="offers">
+      <section class="section" id="offers">
         <div class="section-header">
-          <h2>Special offers</h2>
+          <h2>Special offers on hotels &amp; apartments</h2>
           <span class="sub">Limited time deals</span>
         </div>
         <div class="card-scroll" id="offersCards"><div class="loading">Loading...</div></div>
-      </div>
+      </section>
 
       <!-- Budget-Friendly -->
-      <div class="section">
+      <section class="section">
         <div class="section-header">
-          <h2>Budget-friendly</h2>
+          <h2>Affordable &amp; budget-friendly stays</h2>
           <span class="sub">Great value stays</span>
         </div>
         <div class="card-scroll" id="budgetCards"><div class="loading">Loading...</div></div>
-      </div>
+      </section>
 
       <!-- Recently Added -->
-      <div class="section">
+      <section class="section">
         <div class="section-header">
-          <h2>Recently added</h2>
+          <h2>Recently added properties</h2>
           <span class="sub">New properties</span>
         </div>
         <div class="card-scroll" id="recentCards"><div class="loading">Loading...</div></div>
-      </div>
+      </section>
     </div>
 
     <!-- SEARCH RESULTS VIEW -->
@@ -762,18 +865,30 @@
 
   </main>
 
+  <!-- ===== SEO INTRO + CITY LINKS ===== -->
+  <section class="seo-intro" aria-labelledby="seoIntroTitle">
+    <div class="container">
+      <h2 id="seoIntroTitle">Where to find hotels and short-let apartments in Nigeria</h2>
+      <p>AfriStay helps you find hotels, furnished short-let apartments and affordable accommodation across Nigeria. Whether you need a business hotel, a cheap apartment for a few nights, a family-friendly place with a swimming pool or a weekend getaway, you can compare properties by city and price per night, view photos and amenities, and contact the property directly on WhatsApp to confirm availability.</p>
+      <div id="cityLinksWrap" style="display:none;">
+        <h3>Browse hotels &amp; apartments by city</h3>
+        <nav class="city-links" id="cityLinks" aria-label="Browse stays by city"></nav>
+      </div>
+    </div>
+  </section>
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container">
       <div class="footer-brand">
-        <img src="ChatGPT Image Jul 29, 2026, 01_06_15 PM.png" alt="Afristay" class="logo-icon" onerror="this.style.display='none';">
+        <img src="ChatGPT Image Jul 29, 2026, 01_06_15 PM.png" alt="AfriStay logo" class="logo-icon" onerror="this.style.display='none';">
         <div>
           <span class="logo-text">AFRI<span>STAY</span></span>
           <p>Discover Africa's finest stays</p>
         </div>
       </div>
       <div class="footer-links">
+        <a href="index.html">Home</a>
         <a href="#discover">Discover</a>
         <a href="#offers">Offers</a>
       </div>
@@ -792,6 +907,11 @@
     let allHotels = [];
     let roomsByHotel = {};
     let isDataLoaded = false;
+
+    const SITE = 'https://www.afristay.com.ng';
+    const DEFAULT_TITLE = document.title;
+    const DEFAULT_DESC = document.querySelector('meta[name="description"]').getAttribute('content');
+    const DEFAULT_H1 = document.getElementById('pageH1').textContent;
 
     // ============================================
     // MOBILE TOGGLE
@@ -816,6 +936,75 @@
         navActions.classList.remove('open');
       });
     });
+
+    // ============================================
+    // SEO HELPERS
+    // ============================================
+    function setMeta(selector, value) {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', value);
+    }
+
+    function typeWord(t) {
+      if (t === 'hotel') return 'Hotel';
+      if (t === 'apartment') return 'Short-Let Apartment';
+      return capitalize(t || 'Stay');
+    }
+
+    // Updates title, description, canonical and social tags for a city/type search
+    function applySearchSeo(city, type) {
+      let title = DEFAULT_TITLE, desc = DEFAULT_DESC, h1 = DEFAULT_H1, url = SITE + '/explore.html';
+      if (city || type) {
+        const label = type === 'hotel' ? 'Hotels' : type === 'apartment' ? 'Short-Let Apartments' : 'Hotels & Short-Let Apartments';
+        const where = city ? city + ', Nigeria' : 'Nigeria';
+        title = label + ' in ' + where + ' – Prices, Photos & Booking | AfriStay';
+        desc = 'Find ' + label.toLowerCase() + ' in ' + where + '. Compare prices per night, view photos and amenities, and contact properties directly on AfriStay.';
+        h1 = label + ' in ' + where;
+        const q = [];
+        if (city) q.push('city=' + encodeURIComponent(city));
+        if (type) q.push('type=' + encodeURIComponent(type));
+        url = SITE + '/explore.html?' + q.join('&');
+      }
+      document.title = title;
+      setMeta('meta[name="description"]', desc);
+      setMeta('meta[property="og:title"]', title);
+      setMeta('meta[property="og:description"]', desc);
+      setMeta('meta[property="og:url"]', url);
+      setMeta('meta[name="twitter:title"]', title);
+      setMeta('meta[name="twitter:description"]', desc);
+      document.getElementById('canonicalLink').setAttribute('href', url);
+      document.getElementById('pageH1').textContent = h1;
+    }
+
+    // Adds a JSON-LD list of the properties on this page so Google can see every listing
+    function injectItemList() {
+      const items = allHotels.map(buildCardData).filter(Boolean).slice(0, 50).map((c, i) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "url": SITE + '/property.html?hotel=' + c.hotel.id,
+        "name": c.hotel.name
+      }));
+      if (!items.length) return;
+      const s = document.createElement('script');
+      s.type = 'application/ld+json';
+      s.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Hotels and short-let apartments on AfriStay",
+        "itemListElement": items
+      }).replace(/</g, '\\u003c');
+      document.head.appendChild(s);
+    }
+
+    // Crawlable internal links to each city (only cities that really have listings)
+    function buildCityLinks() {
+      const cities = [...new Set(allHotels.map(buildCardData).filter(Boolean).map(c => c.hotel.city).filter(Boolean))].sort();
+      if (!cities.length) return;
+      document.getElementById('cityLinks').innerHTML = cities.map(c =>
+        '<a href="explore.html?city=' + encodeURIComponent(c) + '">Hotels &amp; apartments in ' + c + '</a>'
+      ).join('');
+      document.getElementById('cityLinksWrap').style.display = '';
+    }
 
     // ============================================
     // CHECK SUPABASE CLIENT
@@ -850,6 +1039,20 @@
         renderBudget();
         renderRecent();
         tryNearYou();
+        injectItemList();
+        buildCityLinks();
+
+        // Open a city/type search straight from a link, e.g. explore.html?city=Yola
+        const params = new URLSearchParams(window.location.search);
+        const pCity = params.get('city');
+        const pType = params.get('type');
+        if (pCity || pType) {
+          const citySel = document.getElementById('citySelect');
+          const typeSel = document.getElementById('typeSelect');
+          if (pCity && [...citySel.options].some(o => o.value === pCity)) citySel.value = pCity;
+          if (pType && [...typeSel.options].some(o => o.value === pType)) typeSel.value = pType;
+          runSearch();
+        }
       } catch (error) {
         console.error('Init error:', error);
         document.querySelectorAll('.loading').forEach(el => {
@@ -972,24 +1175,27 @@
       };
     }
 
+    // SEO: each card is now a real <a href> link (crawlable), the name is an <h3>,
+    // and the image has descriptive alt text.
     function renderCard(cardData) {
       const { hotel, image, hasOffer, displayPrice, originalPrice } = cardData;
+      const altText = `${hotel.name} – ${typeWord(hotel.property_type)} in ${hotel.city || 'Nigeria'}`;
       return `
-        <div class="property-card" onclick="window.location.href='property.html?hotel=${hotel.id}'">
+        <a class="property-card" href="property.html?hotel=${hotel.id}" title="${altText}">
           <div class="img-wrap">
-            ${image ? `<img src="${image}" alt="${hotel.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;height:100%;color:#ccc;font-size:11px;\\'>No photo</div>';">` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#ccc;font-size:11px;">No photo yet</div>`}
+            ${image ? `<img src="${image}" alt="${altText}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;height:100%;color:#ccc;font-size:11px;\\'>No photo</div>';">` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#ccc;font-size:11px;">No photo yet</div>`}
             <span class="badge-overlay">${capitalize(hotel.property_type)}</span>
             ${hasOffer ? `<span class="offer-badge">Offer</span>` : ""}
           </div>
           <div class="info">
-            <div class="name">${hotel.name}</div>
+            <h3 class="name">${hotel.name}</h3>
             <div class="loc">${hotel.city || ""}</div>
             <div class="price">
               ${hasOffer ? `<span class="strike">₦${Number(originalPrice).toLocaleString()}</span>` : ""}
               ₦${Number(displayPrice).toLocaleString()} <span>/ night</span>
             </div>
           </div>
-        </div>
+        </a>
       `;
     }
 
@@ -1128,6 +1334,15 @@
         grid.innerHTML = `<div class="empty-state">No listings match these filters yet. Try widening your search.</div>`;
       }
 
+      // SEO: keep title, description, canonical and address bar in sync with the search
+      applySearchSeo(city, type);
+      try {
+        const q = [];
+        if (city) q.push('city=' + encodeURIComponent(city));
+        if (type) q.push('type=' + encodeURIComponent(type));
+        history.replaceState(null, '', q.length ? '?' + q.join('&') : window.location.pathname);
+      } catch (e) { /* ignore */ }
+
       document.getElementById("homeView").style.display = "none";
       document.getElementById("resultsView").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1136,6 +1351,8 @@
     function showHome() {
       document.getElementById("homeView").style.display = "block";
       document.getElementById("resultsView").style.display = "none";
+      applySearchSeo('', '');
+      try { history.replaceState(null, '', window.location.pathname); } catch (e) { /* ignore */ }
     }
 
     // ============================================
