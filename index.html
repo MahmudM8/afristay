@@ -40,7 +40,17 @@
     "name": "AfriStay",
     "url": "https://www.afristay.com.ng/",
     "logo": "https://www.afristay.com.ng/ChatGPT%20Image%20Jul%2029,%202026,%2001_06_15%20PM.png",
-    "description": "AfriStay helps travellers discover hotels and short-let apartments across Nigeria."
+    "description": "AfriStay helps travellers discover hotels and short-let apartments across Nigeria.",
+    "email": "afristay.hms@gmail.com",
+    "telephone": "+2348105919113",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+2348105919113",
+      "email": "afristay.hms@gmail.com",
+      "contactType": "customer support",
+      "areaServed": "NG",
+      "availableLanguage": "English"
+    }
   }
   </script>
   <script type="application/ld+json">
@@ -727,6 +737,59 @@
     }
     .footer-links a:hover { color: var(--gold); }
 
+    /* ----- Contact / get listed ----- */
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 300px;
+    }
+    .footer-contact h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+    }
+    .footer-contact p {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.6;
+      margin-bottom: 4px;
+    }
+    .footer-contact a.contact-link {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 300;
+      transition: color 0.3s;
+    }
+    .footer-contact a.contact-link:hover { color: var(--gold); }
+    .footer-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      margin-top: 10px;
+      padding: 9px 20px;
+      border-radius: 100px;
+      background: #25D366;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      box-shadow: 0 2px 16px rgba(37, 211, 102, 0.2);
+      transition: all 0.4s var(--ease);
+    }
+    .footer-whatsapp:hover {
+      background: #1da851;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.3);
+    }
+    .footer-whatsapp svg { width: 16px; height: 16px; }
+
     .footer-bottom {
       width: 100%;
       border-top: 1px solid rgba(255,255,255,0.04);
@@ -771,6 +834,8 @@
       .hiw-step::after { display: none !important; }
       .hiw-step { padding: 0 0 24px; }
       .footer .container { flex-direction: column; text-align: center; }
+      .footer-contact { align-items: center; }
+      .footer-whatsapp { align-self: center; }
       .footer-bottom { flex-direction: column; text-align: center; }
     }
 
@@ -983,7 +1048,7 @@
   </section>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="footer">
+  <footer class="footer" id="contact">
     <div class="container">
       <div class="footer-brand">
         <img src="ChatGPT Image Jul 29, 2026, 01_06_15 PM.png" alt="Afristay" class="logo-icon" onerror="this.style.display='none';">
@@ -996,6 +1061,16 @@
         <a href="#">Discover</a>
         <a href="#features">Features</a>
         <a href="explore.html">Explore</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Get your property listed</h4>
+        <p>Own a hotel or short-let apartment? Contact us to list it on AfriStay.</p>
+        <a class="contact-link" href="mailto:afristay.hms@gmail.com">afristay.hms@gmail.com</a>
+        <a class="contact-link" href="tel:+2348105919113">08105919113</a>
+        <a class="footer-whatsapp" href="https://wa.me/2348105919113?text=Hello%20AfriStay%2C%20I%20would%20like%20to%20get%20my%20property%20listed." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+          Chat on WhatsApp
+        </a>
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 Afristay</span>
